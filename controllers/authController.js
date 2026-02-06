@@ -1,4 +1,5 @@
 const { StatusCodes } = require('http-status-codes');
+const crypto = require('crypto');
 // Models
 const User = require('../models/User');
 // Custom errors
@@ -19,7 +20,7 @@ const register = async (req, res) => {
   const isFirstAccount = (await User.countDocuments({})) === 0;
   const role = isFirstAccount ? 'admin' : 'user';
 
-  const verificationToken = 'fake token';
+  const verificationToken = crypto.randomBytes(40).toString('hex');
 
   const user = await User.create({
     name,
@@ -57,6 +58,7 @@ const login = async (req, res) => {
     throw new CustomError.UnauthenticatedError('Invalid credentials');
   }
 
+  // Validate user.isVerified
   if (!user.isVerified) {
     throw new CustomError.UnauthenticatedError('Please verify your email');
   }
