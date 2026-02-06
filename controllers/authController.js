@@ -57,6 +57,10 @@ const login = async (req, res) => {
     throw new CustomError.UnauthenticatedError('Invalid credentials');
   }
 
+  if (!user.isVerified) {
+    throw new CustomError.UnauthenticatedError('Please verify your email');
+  }
+
   const tokenUser = createTokenUser(user);
   // Create token and Attach token to cookie
   attachCookiesToResponse({ res, user: tokenUser });
