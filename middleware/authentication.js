@@ -4,17 +4,16 @@ const CustomError = require('../errors');
 const { isTokenValid } = require('../utils');
 
 const authenticateUser = async (req, res, next) => {
-  // Verify token
-  const token = req.signedCookies.token;
-  if (!token) {
-    throw new CustomError.UnauthenticatedError('Authentication invalid');
-  }
+  const { accessToken, refreshToken } = req.signedCookies;
 
   try {
-    const { userId, name, role } = isTokenValid({ token });
-    req.user = { userId, name, role };
+    // Access token
+    if (accessToken) {
+      const payload = isTokenValid(accessToken);
+      req.user = payload.user;
 
-    next();
+      return next();
+    }
   } catch (error) {
     throw new CustomError.UnauthenticatedError('Authentication invalid');
   }
