@@ -6,6 +6,7 @@ const User = require('../models/User');
 const CustomError = require('../errors');
 // Utils
 const { createTokenUser, attachCookiesToResponse } = require('../utils');
+const sendEmail = require('../utils/sendEmail');
 
 const register = async (req, res) => {
   const { email, name, password } = req.body;
@@ -31,10 +32,10 @@ const register = async (req, res) => {
   });
 
   // Send verification token back only while testing in postman!!!
+  await sendEmail();
 
   res.status(StatusCodes.CREATED).json({
     msg: 'Success! Please check your email to verify account',
-    verificationToken: user.verificationToken,
   });
 };
 

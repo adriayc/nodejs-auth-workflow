@@ -45,6 +45,8 @@ AUTH WORKFLOW (Node.js, Express.js, MongoDB with Mongoose, JWT and Cookie )
             $ npm i cookie-parser
         + Express-Fileupload
             $ npm i express-fileupload
+        + Nodemailer
+            $ npm install nodemailer
 
         Security Packages
         + Express-Rate-Limiter
