@@ -5,8 +5,11 @@ const User = require('../models/User');
 // Custom errors
 const CustomError = require('../errors');
 // Utils
-const { createTokenUser, attachCookiesToResponse } = require('../utils');
-const sendEmail = require('../utils/sendEmail');
+const {
+  createTokenUser,
+  attachCookiesToResponse,
+  sendVerificationEmail,
+} = require('../utils');
 
 const register = async (req, res) => {
   const { email, name, password } = req.body;
