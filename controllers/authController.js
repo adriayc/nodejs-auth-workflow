@@ -35,6 +35,20 @@ const register = async (req, res) => {
   });
 
   const origin = 'http://localhost:3000';
+  //   const newOrigin = 'https://react-node-auth-workflow-front-end.netlify.app';
+  //   console.log(req);
+  //   const temOrigin = req.get('origin');
+  //   console.log(`origin: ${temOrigin}`);
+  //   const protocol = req.protocol;
+  //   console.log(`protocol: ${protocol}`);
+  //   const host = req.get('host');
+  //   console.log(`host: ${host}`);
+
+  //   const forwardedHost = req.get('x-forwarded-host');
+  //   console.log(`forwarder host: ${forwardedHost}`);
+  //   const forwardedProtocol = req.get('x-forwarded-proto');
+  //   console.log(`forwarder protocol: ${forwardedProtocol}`);
+
   // Send verification token back only while testing in postman!!!
   await sendVerificationEmail({
     name: user.name,
