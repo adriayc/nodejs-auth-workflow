@@ -108,12 +108,20 @@ AUTH WORKFLOW (Node.js, Express.js, MongoDB with Mongoose, JWT and Cookie )
             + Logout User
                 > GET: {{URL}}/auth/logout                          => Click 'Send'
             + Verify Email
-                > POST: {{URL}}/auth/verify-email                    => Click 'Send'
+                > POST: {{URL}}/auth/verify-email                   => Click 'Send'
                     > Body > Row > JSON
                         {
                             "verificationToken": "{{VERIFICATION_TOKEN}}",
                             "email": "adriano@mail.com"
                         }
+            + Forgot Password
+                > POST: {{URL}}/auth/forgot-password                => Click 'Send'
+                    > Body > Row > JSON
+                        { }
+            + Reset Password
+                > POST: {{URL}}/auth/reset-password                 => Click 'Send'
+                    > Body > Row > JSON
+                        { }
                 
         * User (Click '...' > Add folder | Name folder: User)
             + Get All Users
