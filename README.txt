@@ -105,9 +105,13 @@ AUTH WORKFLOW (Node.js, Express.js, MongoDB with Mongoose, JWT and Cookie )
                         }
             + Logout User
                 > GET: {{URL}}/auth/logout                          => Click 'Send'
-            
-            + TEST Cookie (Only Test!!!)
-                > GET: {{URL}}                                      => Click 'Send'
+            + Verify Email
+                > POST: {{URL}}/auth/verify-email                    => Click 'Send'
+                    > Body > Row > JSON
+                        {
+                            "verificationToken": "{{VERIFICATION_TOKEN}}",
+                            "email": "adriano@mail.com"
+                        }
                 
         * User (Click '...' > Add folder | Name folder: User)
             + Get All Users

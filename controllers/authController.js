@@ -38,6 +38,12 @@ const register = async (req, res) => {
   });
 };
 
+const verifyEmail = (req, res) => {
+  const { verificationToken, email } = req.body;
+
+  res.status(StatusCodes.OK).json({ verificationToken, email });
+};
+
 const login = async (req, res) => {
   const { email, password } = req.body;
 
@@ -85,4 +91,5 @@ module.exports = {
   register,
   login,
   logout,
+  verifyEmail,
 };
