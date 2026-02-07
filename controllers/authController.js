@@ -2,6 +2,7 @@ const { StatusCodes } = require('http-status-codes');
 const crypto = require('crypto');
 // Models
 const User = require('../models/User');
+const Token = require('../models/Token');
 // Custom errors
 const CustomError = require('../errors');
 // Utils
@@ -107,10 +108,23 @@ const login = async (req, res) => {
   }
 
   const tokenUser = createTokenUser(user);
-  // Create token and Attach token to cookie
-  attachCookiesToResponse({ res, user: tokenUser });
 
-  res.status(StatusCodes.OK).json({ user: tokenUser });
+  // Create refresh token
+  let = refreshToken = '';
+
+  // Check for existing token
+
+  refreshToken = crypto.randomBytes(40).toString('hex');
+  const userAgent = req.headers['user-agent'];
+  const ip = req.ip;
+
+  const userToken = { refreshToken, ip, userAgent, user: user._id };
+  const token = await Token.create(userToken);
+
+  // Create token and Attach token to cookie
+  //   attachCookiesToResponse({ res, user: tokenUser });
+
+  res.status(StatusCodes.OK).json({ user: tokenUser, token });
 };
 
 const logout = (req, res) => {
