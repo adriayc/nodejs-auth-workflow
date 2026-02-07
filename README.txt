@@ -117,7 +117,9 @@ AUTH WORKFLOW (Node.js, Express.js, MongoDB with Mongoose, JWT and Cookie )
             + Forgot Password
                 > POST: {{URL}}/auth/forgot-password                => Click 'Send'
                     > Body > Row > JSON
-                        { }
+                        {
+                            "email": "adriano@mail.com"
+                        }
             + Reset Password
                 > POST: {{URL}}/auth/reset-password                 => Click 'Send'
                     > Body > Row > JSON
