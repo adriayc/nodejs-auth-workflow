@@ -141,11 +141,18 @@ const login = async (req, res) => {
   res.status(StatusCodes.OK).json({ user: tokenUser });
 };
 
-const logout = (req, res) => {
-  // Attach token to cookie
-  res.cookie('token', 'logout', {
+const logout = async (req, res) => {
+  await Token.findOneAndDelete({ user: req.user.userId });
+
+  // Expire access token
+  res.cookie('accessToken', 'logout', {
     httpOnly: true,
     // expires: new Date(Date.now() + 1000 + 5), // 5 seconds
+    expires: new Date(Date.now()),
+  });
+  // Expire refresh token
+  res.cookie('refreshToken', 'logout', {
+    httpOnly: true,
     expires: new Date(Date.now()),
   });
 

@@ -27,14 +27,16 @@ const attachCookiesToResponse = ({ res, user, refreshToken }) => {
 
   // Attach token to cookie
   const oneDay = 1000 * 60 * 60 * 24; // 1 day
+  const longerExp = 1000 * 60 * 60 * 24 * 30; // 30 days
 
   // Access token
   res.cookie('accessToken', accessTokenJWT, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     signed: true,
-    maxAge: 1000, // 1 second
+    // maxAge: 1000, // 1 second
     // maxAge: 1000 * 60 * 15, // 15 minutes
+    expires: new Date(Date.now() + oneDay),
   });
 
   // Refresh token
@@ -42,7 +44,7 @@ const attachCookiesToResponse = ({ res, user, refreshToken }) => {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     signed: true,
-    expires: new Date(Date.now() + oneDay),
+    expires: new Date(Date.now() + longerExp),
   });
 };
 
