@@ -34,8 +34,14 @@ const register = async (req, res) => {
     verificationToken,
   });
 
+  const origin = 'http://localhost:3000';
   // Send verification token back only while testing in postman!!!
-  await sendEmail();
+  await sendVerificationEmail({
+    name: user.name,
+    email: user.email,
+    verificationToken: user.verificationToken,
+    origin,
+  });
 
   res.status(StatusCodes.CREATED).json({
     msg: 'Success! Please check your email to verify account',
