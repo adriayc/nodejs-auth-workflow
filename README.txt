@@ -123,7 +123,11 @@ AUTH WORKFLOW (Node.js, Express.js, MongoDB with Mongoose, JWT and Cookie )
             + Reset Password
                 > POST: {{URL}}/auth/reset-password                 => Click 'Send'
                     > Body > Row > JSON
-                        { }
+                        {
+                            "token": "{{PASSWORD_TOKEN}}",
+                            "email": "adriano@mail.com",
+                            "password": "adriano1234"
+                        }
                 
         * User (Click '...' > Add folder | Name folder: User)
             + Get All Users
